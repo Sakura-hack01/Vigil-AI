@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+backend_logs.txt
+build_log.txt
+build_log_utf8.txt
+container_status.txt
+.DS_Store

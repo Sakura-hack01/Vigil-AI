@@ -24,6 +24,7 @@ from typing import Optional
 import uvicorn
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from prometheus_client import (
     Counter, Histogram, Gauge, Summary,
@@ -213,6 +214,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 @app.get("/health")
 async def health():
@@ -391,7 +400,7 @@ def run_kafka_consumer():
 
 if __name__ == "__main__":
     uvicorn.run(
-        "server:app",
+        app,
         host="0.0.0.0",
         port=8000,
         workers=1,

@@ -90,7 +90,7 @@ services:
       POSTGRES_PASSWORD: feast_secret
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./init_db.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U feast"]
       interval: 10s
@@ -102,7 +102,7 @@ services:
   # ─────────────────────────────────────────────
   transaction-producer:
     build:
-      context: ./kafka
+      context: .
       dockerfile: Dockerfile.producer
     networks: [fraud-net]
     depends_on:
@@ -122,7 +122,7 @@ services:
   # ─────────────────────────────────────────────
   flink-jobmanager:
     build:
-      context: ./flink
+      context: .
       dockerfile: Dockerfile.flink
     hostname: flink-jobmanager
     networks: [fraud-net]
@@ -142,7 +142,7 @@ services:
 
   flink-taskmanager:
     build:
-      context: ./flink
+      context: .
       dockerfile: Dockerfile.flink
     networks: [fraud-net]
     depends_on:
@@ -156,7 +156,7 @@ services:
 
   flink-feature-job:
     build:
-      context: ./flink
+      context: .
       dockerfile: Dockerfile.job
     networks: [fraud-net]
     depends_on:
@@ -177,7 +177,7 @@ services:
   # ─────────────────────────────────────────────
   model-trainer:
     build:
-      context: ./ml-service
+      context: .
       dockerfile: Dockerfile.trainer
     networks: [fraud-net]
     depends_on:
@@ -186,7 +186,7 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - ./ml-service/models:/app/models
+      - ./models:/app/models
     environment:
       POSTGRES_DSN: postgresql://feast:feast_secret@postgres:5432/fraud_features
       REDIS_HOST: redis
@@ -195,7 +195,7 @@ services:
 
   fraud-detector:
     build:
-      context: ./ml-service
+      context: .
       dockerfile: Dockerfile.server
     hostname: fraud-detector
     networks: [fraud-net]
@@ -206,7 +206,7 @@ services:
       - "8000:8000"   # FastAPI REST
       - "50051:50051" # gRPC
     volumes:
-      - ./ml-service/models:/app/models
+      - ./models:/app/models
     environment:
       REDIS_HOST: redis
       REDIS_PORT: 6379
@@ -228,7 +228,7 @@ services:
   # ─────────────────────────────────────────────
   drift-detector:
     build:
-      context: ./monitoring
+      context: .
       dockerfile: Dockerfile.drift
     networks: [fraud-net]
     depends_on:
@@ -252,8 +252,8 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
-      - ./monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
       - prometheus_data:/prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
@@ -267,7 +267,7 @@ services:
     ports:
       - "9093:9093"
     volumes:
-      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
     restart: unless-stopped
 
   grafana:
@@ -277,10 +277,23 @@ services:
       - "3000:3000"
     volumes:
       - grafana_data:/var/lib/grafana
-      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
-      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+
     environment:
       GF_SECURITY_ADMIN_PASSWORD: admin
       GF_USERS_ALLOW_SIGN_UP: "false"
     depends_on: [prometheus]
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────
+  # LAYER 5: Web Dashboard
+  # ─────────────────────────────────────────────
+  web-ui:
+    build:
+      context: ./web-ui
+      dockerfile: Dockerfile
+    networks: [fraud-net]
+    ports:
+      - "8080:80"
+    depends_on:
+      - fraud-detector
     restart: unless-stopped

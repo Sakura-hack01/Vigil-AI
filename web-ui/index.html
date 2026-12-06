@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigil AI | Real-Time Anomaly Detection &amp; Financial Risk Observatory</title>
+    <meta name="description" content="Real-time financial fraud detection combining Flink-style feature engineering, Isolation Forest + PCA Autoencoder + GBDT ensemble inference, counterfactual explainability, and statistical drift monitoring.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- ─── LBS Two-Tier Global Header (#001e62) ───────────────────────────────── -->
+    <header class="site-header" id="top">
+        <div class="utility-bar">
+            <div class="container utility-inner">
+                <div class="utility-left">
+                    <span class="utility-badge" id="headerEnginePill">
+                        <span class="status-dot" id="headerStatusDot"></span>
+                        <span id="headerEngineLabel">Browser Ensemble Active · v2.1.0-web</span>
+                    </span>
+                    <button type="button" class="utility-link utility-btn" id="openBackendModalBtn">
+                        Connect FastAPI Backend
+                    </button>
+                </div>
+                <nav class="utility-nav" aria-label="Utility Navigation">
+                    <a href="#capabilities" class="utility-link">Attack Patterns</a>
+                    <a href="#global-map" class="utility-link">Global Map</a>
+                    <a href="#command-desk" class="utility-link">Forensic Desk</a>
+                    <a href="#capital-impact" class="utility-link">Capital Calibrator</a>
+                    <a href="#batch-auditor" class="utility-link">CSV Batch Audit</a>
+                    <a href="#drift-observatory" class="utility-link">Drift Observatory</a>
+                    <a href="https://github.com/Sakura-hack01/Vigil-AI" target="_blank" rel="noopener" class="utility-link">GitHub Repo</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="primary-bar">
+            <div class="container primary-inner">
+                <a href="#top" class="brand-lockup" aria-label="Vigil AI Home">
+                    <span class="brand-stacked">
+                        <span>Vigil AI</span>
+                        <span>Financial</span>
+                        <span>Observatory</span>
+                    </span>
+                    <span class="brand-crimson-rule" aria-hidden="true"></span>
+                </a>
+
+                <nav class="primary-nav" aria-label="Primary Navigation">
+                    <a href="#global-map" class="nav-item">World Map</a>
+                    <a href="#command-desk" class="nav-item">Command Desk</a>
+                    <a href="#capital-impact" class="nav-item">Capital Impact</a>
+                    <a href="#batch-auditor" class="nav-item">Batch Auditor</a>
+                    <a href="#drift-observatory" class="nav-item">Drift Lab</a>
+                    <a href="#think-vigil" class="nav-item">Architecture</a>
+                </nav>
+
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer hidden" id="mobileDrawer">
+            <a href="#global-map" class="drawer-link">World Map (All Countries)</a>
+            <a href="#command-desk" class="drawer-link">Command Desk</a>
+            <a href="#capital-impact" class="drawer-link">Capital Impact</a>
+            <a href="#batch-auditor" class="drawer-link">Batch Auditor</a>
+            <a href="#drift-observatory" class="drawer-link">Drift Lab</a>
+            <a href="#think-vigil" class="drawer-link">Architecture &amp; ML</a>
+            <button type="button" class="drawer-link drawer-btn" id="mobileBackendBtn">Connect FastAPI Backend</button>
+        </div>
+    </header>
+
+    <!-- ─── Deep Navy Breadcrumb & Telemetry Bar (#001440) ─────────────────────── -->
+    <div class="sub-ribbon">
+        <div class="container sub-ribbon-inner">
+            <div class="breadcrumb">
+                <span>Vigil AI</span>
+                <span class="crumb-sep">&rsaquo;</span>
+                <span>Executive Risk &amp; MLOps Command</span>
+                <span class="crumb-live-tag" id="streamStateLabel">STREAMING LIVE</span>
+            </div>
+
+            <div class="ribbon-actions">
+                <span class="ribbon-metric">Threshold: <strong id="ribbonThreshold">0.67</strong></span>
+                <span class="ribbon-metric">TPS: <strong id="ribbonTps">4</strong></span>
+                <span class="ribbon-metric">Latency: <strong id="ribbonLatency">0.4 ms</strong></span>
+                <button type="button" class="ribbon-action-btn" id="ribbonToggleStreamBtn">Pause Stream</button>
+                <button type="button" class="ribbon-action-btn" id="exportSessionBtn" title="Export live telemetry log">Export JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Asymmetric Split Hero (#001e62) ────────────────────────────────────── -->
+    <section class="hero-section">
+        <div class="hero-grid">
+            <div class="hero-left">
+                <div class="hero-left-inner">
+                    <p class="hero-eyebrow">ENSEMBLE ANOMALY INTELLIGENCE</p>
+                    <h1 class="hero-title">Financial vigilance in real time</h1>
+                    <p class="hero-lead">
+                        Calibrated for <span class="hero-highlight">&ge;90%</span> recall across
+                        <span class="hero-highlight">3</span> complementary ML architectures and
+                        <span class="hero-highlight">20</span> stateful Flink features—scoring transactions, counterfactuals, and concept drift live in your browser.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#command-desk" class="cta cta-light">Open Command Desk</a>
+                        <a href="#batch-auditor" class="cta cta-outline-light">Audit CSV / JSON</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <canvas id="heroMapCanvas" aria-label="Real-time global transaction risk corridor visualization"></canvas>
+                <div class="hero-right-overlay">
+                    <div class="hero-live-hud">
+                        <div class="hud-cell">
+                            <span class="hud-label">EXPOSURE PROTECTED</span>
+                            <span class="hud-value" id="heroProtectedVal">$0</span>
+                        </div>
+                        <div class="hud-cell">
+                            <span class="hud-label">EVENTS SCORED</span>
+                            <span class="hud-value" id="heroEventsVal">0</span>
+                        </div>
+                        <div class="hud-cell">
+                            <span class="hud-label">LIVE FRAUD RATE</span>
+                            <span class="hud-value hud-crimson" id="heroFraudRateVal">0.0%</span>
+                        </div>
+                        <div class="hud-cell">
+                            <span class="hud-label">VALIDATION AUC</span>
+                            <span class="hud-value" id="heroAucVal">0.9995</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#capabilities" class="hero-scroll-btn" aria-label="Scroll to capabilities">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
+    </section>
+
+    <!-- ─── Section 1: Our Capabilities (LBS Offerings 3x2 Grid on #ebe8e5) ───── -->
+    <section class="section-stone" id="capabilities">
+        <div class="container">
+            <div class="section-header-block">
+                <h2 class="section-title">Scenario &amp; threat library</h2>
+                <p class="section-intro">
+                    Vigil AI unites Flink-style sliding window feature engineering, an Isolation Forest + PCA Autoencoder + GBDT ensemble, and statistical drift monitoring. Trigger an adversarial scenario below to watch the live pipeline react and explain its verdict.
+                </p>
+            </div>
+
+            <div class="offerings-grid">
+                <button type="button" class="offering-btn" data-action="pattern" data-pattern="card_takeover">
+                    <span class="offering-kicker">01 &middot; ADVERSARIAL PATTERN</span>
+                    <span class="offering-name">Card Takeover Simulation &rarr;</span>
+                </button>
+                <button type="button" class="offering-btn" data-action="pattern" data-pattern="velocity_attack">
+                    <span class="offering-kicker">02 &middot; BOT / CARD TESTING</span>
+                    <span class="offering-name">Velocity Micro-Burst &rarr;</span>
+                </button>
+                <button type="button" class="offering-btn" data-action="pattern" data-pattern="atm_cashout">
+                    <span class="offering-kicker">03 &middot; OFFSHORE EXTRACTION</span>
+                    <span class="offering-name">ATM Cashout Pattern &rarr;</span>
+                </button>
+                <button type="button" class="offering-btn" data-action="pattern" data-pattern="synthetic_identity">
+                    <span class="offering-kicker">04 &middot; BUST-OUT CREDIT</span>
+                    <span class="offering-name">Synthetic Identity Hit &rarr;</span>
+                </button>
+                <button type="button" class="offering-btn" data-action="drift">
+                    <span class="offering-kicker">05 &middot; MACRO SHIFT</span>
+                    <span class="offering-name">Concept Drift Surge &rarr;</span>
+                </button>
+                <button type="button" class="offering-btn" data-action="audit">
+                    <span class="offering-kicker">06 &middot; PRIVATE DATA</span>
+                    <span class="offering-name">Upload CSV / JSON Ledger &rarr;</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Global Every-Country World Map & Live Detection Matrix ─────────────── -->
+    <section class="section-stone section-tight-top" id="global-map">
+        <div class="container">
+            <div class="drift-top-row">
+                <div>
+                    <span class="eyebrow">GLOBAL REAL-TIME SURVEILLANCE &middot; EVERY SOVEREIGN COUNTRY</span>
+                    <h2 class="section-title">Global Country Detection Map</h2>
+                    <p class="section-intro">
+                        Real-time cross-border and domestic anomaly detection across all <strong id="totalCountriesCount">207</strong> countries and territories. Hover or click any country on the map to inspect live alerts, or run a full global sweep to score every country simultaneously.
+                    </p>
+                </div>
+                <div class="drift-actions">
+                    <button type="button" class="cta cta-crimson" id="globalSweepBtn">Run All-Countries Live Sweep</button>
+                    <button type="button" class="cta cta-outline" id="resetCountriesBtn">Reset Map Telemetry</button>
+                </div>
+            </div>
+
+            <div class="global-map-layout">
+                <!-- Left: Interactive World Map Canvas -->
+                <div class="global-map-stage">
+                    <div class="map-toolbar">
+                        <div class="region-pills" id="regionFilterPills">
+                            <button type="button" class="map-pill active" data-region="ALL">All Regions</button>
+                            <button type="button" class="map-pill" data-region="Europe">Europe</button>
+                            <button type="button" class="map-pill" data-region="Asia">Asia</button>
+                            <button type="button" class="map-pill" data-region="North America">N. America</button>
+                            <button type="button" class="map-pill" data-region="South America">S. America</button>
+                            <button type="button" class="map-pill" data-region="Africa">Africa</button>
+                            <button type="button" class="map-pill" data-region="Oceania">Oceania</button>
+                        </div>
+                        <span class="map-hover-readout mono" id="mapHoverHint">Click any country polygon</span>
+                    </div>
+
+                    <div class="map-canvas-wrap">
+                        <canvas id="globalMapCanvas" aria-label="Interactive world map showing live fraud detection across all countries"></canvas>
+                        <div class="map-tooltip hidden" id="globalMapTooltip"></div>
+                    </div>
+
+                    <div class="map-legend">
+                        <span><i class="swatch swatch-map-idle"></i>Standby</span>
+                        <span><i class="swatch swatch-map-clean"></i>Clean Active</span>
+                        <span><i class="swatch swatch-map-elevated"></i>Elevated Risk (&gt;5%)</span>
+                        <span><i class="swatch swatch-map-critical"></i>Active Fraud Alerts</span>
+                        <span class="map-legend-right">Click any country to score &amp; inspect</span>
+                    </div>
+                </div>
+
+                <!-- Right: Selected Country Inspector + Searchable 207-Country Matrix -->
+                <aside class="card global-matrix-card">
+                    <div class="global-kpis">
+                        <div class="g-kpi">
+                            <span class="meta-label">COUNTRIES LIVE</span>
+                            <strong id="countriesActiveVal">0 / 207</strong>
+                        </div>
+                        <div class="g-kpi">
+                            <span class="meta-label">WITH ALERTS</span>
+                            <strong class="text-crimson" id="countriesAlertVal">0</strong>
+                        </div>
+                        <div class="g-kpi">
+                            <span class="meta-label">TOP RISK CORRIDOR</span>
+                            <strong id="countriesTopRiskVal">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="selected-country-box">
+                        <div class="sc-head">
+                            <div>
+                                <span class="eyebrow" id="selCountryRegion">SELECTED COUNTRY</span>
+                                <h3 class="sc-title" id="selCountryName">United States (US)</h3>
+                            </div>
+                            <span class="risk-tag risk-low" id="selCountryStatus">NOMINAL</span>
+                        </div>
+
+                        <div class="sc-stats">
+                            <div><span class="meta-label">LIVE TXNS</span><strong class="mono" id="selCountryTxns">0</strong></div>
+                            <div><span class="meta-label">ALERTS</span><strong class="mono text-crimson" id="selCountryFraud">0</strong></div>
+                            <div><span class="meta-label">FRAUD RATE</span><strong class="mono" id="selCountryRate">0.0%</strong></div>
+                            <div><span class="meta-label">EXPOSURE</span><strong class="mono" id="selCountryExposure">$0</strong></div>
+                        </div>
+
+                        <div class="sc-actions">
+                            <button type="button" class="cta cta-navy cta-sm" id="detectSelectedCountryBtn">Detect Live Now</button>
+                            <button type="button" class="cta cta-crimson cta-sm" id="attackSelectedCountryBtn">Simulate Attack</button>
+                        </div>
+                    </div>
+
+                    <div class="country-filter-bar">
+                        <input type="search" id="countrySearchInput" placeholder="Search any country or code (e.g. India, JP, Brazil)...">
+                        <select id="countrySortSelect" aria-label="Sort countries">
+                            <option value="fraud">Sort: Most Alerts</option>
+                            <option value="rate">Sort: Fraud Rate %</option>
+                            <option value="exposure">Sort: Exposure $</option>
+                            <option value="txns">Sort: Most Txns</option>
+                            <option value="name">Sort: A–Z</option>
+                        </select>
+                    </div>
+
+                    <div class="table-scroll country-table-scroll">
+                        <table class="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Country</th>
+                                    <th class="num">Txns</th>
+                                    <th class="num">Alerts</th>
+                                    <th class="num">Rate</th>
+                                    <th>Status</th>
+                                    <th>Live</th>
+                                </tr>
+                            </thead>
+                            <tbody id="countryMatrixBody"></tbody>
+                        </table>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Section 2: Executive Risk Command Desk ────────────────────────────── -->
+    <section class="section-stone section-tight-top" id="command-desk">
+        <div class="container">
+            <div class="desk-layout">
+                <!-- Left Workspace: Stream + Simulator -->
+                <div class="card desk-main-card">
+                    <div class="card-top-bar">
+                        <div>
+                            <span class="eyebrow">REAL-TIME STREAM &amp; FEATURE LAB</span>
+                            <h3 class="card-serif-title">Live Telemetry &amp; Transaction Simulator</h3>
+                        </div>
+                        <div class="tab-strip" role="tablist">
+                            <button type="button" class="tab-btn active" data-tab="stream" role="tab" aria-selected="true">Live Stream</button>
+                            <button type="button" class="tab-btn" data-tab="simulator" role="tab" aria-selected="false">Manual Payload Lab</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Live Stream -->
+                    <div class="tab-pane active" id="tab-stream">
+                        <div class="stream-toolbar">
+                            <div class="toolbar-group">
+                                <button type="button" class="cta cta-navy cta-sm" id="playPauseBtn">Pause Stream</button>
+                                <label class="inline-control">
+                                    <span>Speed: <strong id="tpsReadout">4 TPS</strong></span>
+                                    <input type="range" id="tpsSlider" min="1" max="25" value="4">
+                                </label>
+                                <label class="toggle-chip">
+                                    <input type="checkbox" id="driftToggle">
+                                    <span>Sinusoidal Concept Drift</span>
+                                </label>
+                            </div>
+                            <div class="toolbar-inject">
+                                <span class="inject-label">Inject:</span>
+                                <button type="button" class="pill-btn" data-inject="legitimate">Normal</button>
+                                <button type="button" class="pill-btn" data-inject="vip_travel">VIP Travel</button>
+                                <button type="button" class="pill-btn pill-crimson" data-inject="card_takeover">Takeover</button>
+                                <button type="button" class="pill-btn pill-crimson" data-inject="velocity_attack">Velocity</button>
+                                <button type="button" class="pill-btn pill-crimson" data-inject="atm_cashout">ATM</button>
+                                <button type="button" class="pill-btn pill-crimson" data-inject="synthetic_identity">Synthetic ID</button>
+                            </div>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="ledger-table">
+                                <thead>
+                                    <tr>
+                                        <th>TXN ID</th>
+                                        <th>User &amp; Corridor</th>
+                                        <th>Pattern</th>
+                                        <th class="num">Amount</th>
+                                        <th class="num">Vel 1h</th>
+                                        <th class="num">IF / AE / GBDT</th>
+                                        <th class="num">Score</th>
+                                        <th>Verdict</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="streamTableBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="table-hint">Click any transaction row to load its 3-model score decomposition, feature attribution waterfall, and counterfactual explanation on the right.</p>
+                    </div>
+
+                    <!-- Tab 2: Manual Simulator -->
+                    <div class="tab-pane" id="tab-simulator">
+                        <div class="preset-row">
+                            <span class="inject-label">Presets:</span>
+                            <button type="button" class="pill-btn" data-preset="safe">Safe Grocery ($62)</button>
+                            <button type="button" class="pill-btn" data-preset="vip">VIP Cross-Border ($980)</button>
+                            <button type="button" class="pill-btn pill-crimson" data-preset="takeover">Card Takeover ($4,500)</button>
+                            <button type="button" class="pill-btn pill-crimson" data-preset="velocity">Velocity Probe ($9 &times; 28/h)</button>
+                            <button type="button" class="pill-btn pill-crimson" data-preset="atm">Offshore ATM ($1,000)</button>
+                        </div>
+
+                        <form id="transactionForm" class="sim-form">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label for="simAmount">Amount ($)</label>
+                                    <input type="number" id="simAmount" value="4500.00" step="any" min="0.01" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simAmountRatio">Amount / 10-Txn Mean</label>
+                                    <input type="number" id="simAmountRatio" value="12.50" step="any" min="0.01" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simVelocity1h">Velocity (1h Count)</label>
+                                    <input type="number" id="simVelocity1h" value="15" min="0" max="100" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simCountry">Destination Country</label>
+                                    <select id="simCountry">
+                                        <option value="US">US — United States (Home)</option>
+                                        <option value="GB">GB — United Kingdom</option>
+                                        <option value="FR">FR — France</option>
+                                        <option value="DE">DE — Germany</option>
+                                        <option value="SG">SG — Singapore</option>
+                                        <option value="RU" selected>RU — Russia (High Distance)</option>
+                                        <option value="NG">NG — Nigeria</option>
+                                        <option value="BR">BR — Brazil</option>
+                                        <option value="CN">CN — China</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simNewDevice">New Device Flag</label>
+                                    <select id="simNewDevice">
+                                        <option value="0">0 — Known Device</option>
+                                        <option value="1" selected>1 — Unseen Fingerprint</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simCardPresent">Card Present</label>
+                                    <select id="simCardPresent">
+                                        <option value="1">1 — Chip / Tap</option>
+                                        <option value="0" selected>0 — Card-Not-Present</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simGeoScore">Geo Anomaly (0.0–1.0)</label>
+                                    <input type="number" id="simGeoScore" value="0.85" step="any" min="0" max="1" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simMerchantRisk">Merchant Risk (0.0–1.0)</label>
+                                    <input type="number" id="simMerchantRisk" value="0.08" step="any" min="0" max="1" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simHour">Hour of Day (0–23)</label>
+                                    <input type="number" id="simHour" value="2" step="1" min="0" max="23" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="simRuleScore">Composite Rule Score (0.0–1.0)</label>
+                                    <input type="number" id="simRuleScore" value="0.75" step="any" min="0" max="1" required>
+                                </div>
+                            </div>
+
+                            <div class="sim-actions">
+                                <button type="submit" class="cta cta-navy" id="submitBtn">Analyze Transaction</button>
+                                <button type="button" class="cta cta-outline" id="autoFlinkBtn">Auto-Derive Flink Features</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Forensic Explainability & Counterfactuals (with signature 5px Crimson Bar!) -->
+                <aside class="card forensic-card" id="forensicPanel">
+                    <span class="crimson-accent-bar" aria-hidden="true"></span>
+                    <div class="forensic-head">
+                        <div>
+                            <span class="eyebrow">FORENSIC EXPLAINABILITY</span>
+                            <h3 class="card-serif-title">Ensemble Verdict &amp; Attribution</h3>
+                        </div>
+                        <span class="verdict-badge verdict-critical" id="forensicVerdictBadge">CRITICAL · FRAUD</span>
+                    </div>
+
+                    <div class="verdict-summary">
+                        <div class="ring-wrap">
+                            <svg class="progress-ring" width="112" height="112" viewBox="0 0 112 112">
+                                <circle class="ring-bg" stroke="#ebe8e5" stroke-width="8" fill="transparent" r="48" cx="56" cy="56"/>
+                                <circle id="scoreRing" class="ring-fg" stroke="#c8103e" stroke-width="8" fill="transparent" r="48" cx="56" cy="56"/>
+                            </svg>
+                            <div class="ring-center">
+                                <span class="ring-pct" id="forensicScoreVal">--%</span>
+                                <span class="ring-sub" id="forensicRiskLevel">INIT</span>
+                            </div>
+                        </div>
+
+                        <div class="forensic-meta-grid">
+                            <div class="meta-cell">
+                                <span class="meta-label">TRANSACTION ID</span>
+                                <span class="meta-val mono" id="forensicTxnId">--</span>
+                            </div>
+                            <div class="meta-cell">
+                                <span class="meta-label">INFERENCE MODE</span>
+                                <span class="meta-val" id="forensicMode">Browser Ensemble</span>
+                            </div>
+                            <div class="meta-cell">
+                                <span class="meta-label">LATENCY</span>
+                                <span class="meta-val mono" id="forensicLatency">-- ms</span>
+                            </div>
+                            <div class="meta-cell">
+                                <span class="meta-label">THRESHOLD</span>
+                                <span class="meta-val mono" id="forensicThreshold">0.672</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-rule"></div>
+
+                    <div class="ensemble-breakdown">
+                        <span class="eyebrow">3-MODEL ENSEMBLE CONTRIBUTION</span>
+                        <div class="model-bar-row">
+                            <div class="model-bar-meta">
+                                <span>Isolation Forest (40% wt)</span>
+                                <strong class="mono" id="compIfVal">0%</strong>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bar-navy" id="compIfBar"></div></div>
+                        </div>
+                        <div class="model-bar-row">
+                            <div class="model-bar-meta">
+                                <span>PCA Autoencoder (20% wt)</span>
+                                <strong class="mono" id="compAeVal">0%</strong>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bar-cobalt" id="compAeBar"></div></div>
+                        </div>
+                        <div class="model-bar-row">
+                            <div class="model-bar-meta">
+                                <span>GBDT Classifier (40% wt)</span>
+                                <strong class="mono" id="compGbdtVal">0%</strong>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bar-crimson" id="compGbdtBar"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="divider-rule"></div>
+
+                    <div class="attribution-section">
+                        <span class="eyebrow">CAUSAL FEATURE ATTRIBUTION VS. LEGIT COHORT</span>
+                        <div id="attributionList" class="attribution-list"></div>
+                    </div>
+
+                    <div class="counterfactual-box" id="counterfactualBox">
+                        <div class="cf-head">
+                            <span class="eyebrow">COUNTERFACTUAL RECOURSE</span>
+                            <button type="button" class="pill-btn" id="applyCounterfactualBtn">Test Flip</button>
+                        </div>
+                        <p id="counterfactualText" class="cf-body">Select or analyze a transaction to compute the minimal feature change that flips the model decision.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Section 3: Capital Impact & Threshold Economics (LBS Overlapping Card) -->
+    <section class="section-stone" id="capital-impact">
+        <div class="container">
+            <div class="overlap-layout">
+                <div class="overlap-visual-panel">
+                    <div class="overlap-visual-head">
+                        <span class="eyebrow-light">VALIDATION PR &amp; PROFITABILITY CURVE</span>
+                        <h3 class="serif-light">Threshold Economics</h3>
+                    </div>
+                    <canvas id="prEconomicsCanvas" width="640" height="360"></canvas>
+                    <div class="legend-strip">
+                        <span><i class="swatch swatch-sienna"></i>Net Savings Curve</span>
+                        <span><i class="swatch swatch-ice"></i>Recall</span>
+                        <span><i class="swatch swatch-cobalt"></i>Precision</span>
+                        <span><i class="swatch swatch-crimson"></i>Active Threshold</span>
+                    </div>
+                </div>
+
+                <div class="overlap-white-card">
+                    <span class="eyebrow">DECISION ECONOMICS OPTIMIZER</span>
+                    <h2 class="section-title-sm">Calibrate risk appetite to capital impact</h2>
+                    <p class="overlap-copy">
+                        Every alert threshold trades off avoided chargebacks against false-decline customer friction. Tune the unit economics below to locate the profit-maximizing operating point on Vigil AI's real validation curve.
+                    </p>
+
+                    <div class="econ-controls">
+                        <div class="econ-slider-row">
+                            <div class="econ-label-row">
+                                <label for="econThresholdSlider">Decision Threshold</label>
+                                <strong class="mono" id="econThresholdVal">0.67</strong>
+                            </div>
+                            <input type="range" id="econThresholdSlider" min="0.05" max="0.95" step="0.01" value="0.67">
+                        </div>
+
+                        <div class="econ-inputs">
+                            <div class="input-group">
+                                <label for="econFraudCost">Avg Chargeback ($)</label>
+                                <input type="number" id="econFraudCost" value="620" min="10" step="10">
+                            </div>
+                            <div class="input-group">
+                                <label for="econFrictionCost">False-Decline Cost ($)</label>
+                                <input type="number" id="econFrictionCost" value="48" min="1" step="2">
+                            </div>
+                            <div class="input-group">
+                                <label for="econReviewCost">Review Cost / Alert ($)</label>
+                                <input type="number" id="econReviewCost" value="4.5" min="0" step="0.5">
+                            </div>
+                            <div class="input-group">
+                                <label for="econMonthlyVol">Monthly Volume (Txns)</label>
+                                <input type="number" id="econMonthlyVol" value="100000" min="1000" step="5000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="econ-kpis">
+                        <div class="econ-kpi">
+                            <span class="meta-label">NET CAPITAL PROTECTED / MO</span>
+                            <span class="econ-num econ-green" id="econNetSavings">$0</span>
+                        </div>
+                        <div class="econ-kpi">
+                            <span class="meta-label">RECALL / PRECISION</span>
+                            <span class="econ-num" id="econPrecRec">0% / 0%</span>
+                        </div>
+                        <div class="econ-kpi">
+                            <span class="meta-label">FALSE-DECLINE FRICTION</span>
+                            <span class="econ-num econ-crimson" id="econFrictionTotal">$0</span>
+                        </div>
+                        <div class="econ-kpi">
+                            <span class="meta-label">OPTIMAL THRESHOLD</span>
+                            <span class="econ-num" id="econOptimalThr">0.60</span>
+                        </div>
+                    </div>
+
+                    <div class="econ-actions">
+                        <button type="button" class="cta cta-navy" id="applyThresholdBtn">Apply Threshold to Live Engine</button>
+                        <button type="button" class="cta cta-outline" id="snapOptimalBtn">Snap to Profit Optimum</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Section 4: Private Batch CSV / JSON Auditor (#001e62 Dark Band) ───── -->
+    <section class="section-navy" id="batch-auditor">
+        <div class="container">
+            <div class="batch-header">
+                <div>
+                    <span class="eyebrow-light">100% CLIENT-SIDE · ZERO DATA LEAVES YOUR BROWSER</span>
+                    <h2 class="serif-light-lg">Batch Transaction Auditor</h2>
+                    <p class="lead-light">
+                        Drop any CSV or JSON transaction ledger (raw payment fields or pre-engineered 20-feature vectors). Vigil AI enriches missing Flink window features, scores every row locally, checks dataset drift against <code>reference_data.csv</code>, and exports an annotated audit report.
+                    </p>
+                </div>
+                <div class="batch-btn-row">
+                    <button type="button" class="cta cta-light" id="loadSampleBatchBtn">Run 250-Txn Benchmark Audit</button>
+                    <button type="button" class="cta cta-outline-light" id="downloadTemplateBtn">Download CSV Template</button>
+                </div>
+            </div>
+
+            <div class="dropzone" id="batchDropzone">
+                <input type="file" id="batchFileInput" accept=".csv,.json,text/csv,application/json" hidden>
+                <div class="dropzone-content">
+                    <p class="dropzone-title">Drop a <strong>.CSV</strong> or <strong>.JSON</strong> transaction file here, or <button type="button" class="inline-link-light" id="browseBatchBtn">browse local files</button></p>
+                    <p class="dropzone-sub">Recognizes <code>amount</code>, <code>velocity_1h</code>, <code>country</code>, <code>new_device_flag</code>, <code>card_present</code>, <code>merchant_risk_score</code>, or full 20-column Flink payloads (up to 2,000 rows per batch).</p>
+                </div>
+            </div>
+
+            <div id="batchResultsArea" class="batch-results hidden">
+                <div class="batch-kpi-row">
+                    <div class="batch-kpi">
+                        <span class="eyebrow-light">TRANSACTIONS AUDITED</span>
+                        <strong id="batchCountVal">0</strong>
+                    </div>
+                    <div class="batch-kpi">
+                        <span class="eyebrow-light">FLAGGED ANOMALIES</span>
+                        <strong class="text-crimson-light" id="batchFlaggedVal">0</strong>
+                    </div>
+                    <div class="batch-kpi">
+                        <span class="eyebrow-light">EXPOSURE AT RISK</span>
+                        <strong id="batchExposureVal">$0</strong>
+                    </div>
+                    <div class="batch-kpi">
+                        <span class="eyebrow-light">DRIFTING FEATURES</span>
+                        <strong id="batchDriftVal">0 / 10</strong>
+                    </div>
+                    <div class="batch-export-cell">
+                        <button type="button" class="cta cta-outline-light cta-sm" id="exportAuditCsvBtn">Export Audit CSV</button>
+                        <button type="button" class="cta cta-outline-light cta-sm" id="exportAuditJsonBtn">Export JSON</button>
+                    </div>
+                </div>
+
+                <div class="batch-table-card">
+                    <div class="table-scroll">
+                        <table class="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>TXN ID</th>
+                                    <th>Country</th>
+                                    <th class="num">Amount</th>
+                                    <th class="num">Vel 1h</th>
+                                    <th class="num">IF / AE / GBDT</th>
+                                    <th class="num">Score</th>
+                                    <th>Risk</th>
+                                    <th>Primary Driver</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batchTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Section 5: Statistical Drift Observatory (#ebe8e5) ────────────────── -->
+    <section class="section-stone" id="drift-observatory">
+        <div class="container">
+            <div class="drift-top-row">
+                <div>
+                    <span class="eyebrow">MLOPS OBSERVABILITY · KS + PSI + WASSERSTEIN + CUSUM</span>
+                    <h2 class="section-title">Concept Drift Observatory</h2>
+                    <p class="section-intro">
+                        Continuously compares the live stream sliding window against <code>models/reference_data.csv</code> (5,000 stratified baseline transactions) using three non-parametric tests plus CUSUM sequential monitoring.
+                    </p>
+                </div>
+                <div class="drift-actions">
+                    <button type="button" class="cta cta-crimson" id="triggerDriftSurgeBtn">Simulate Drift Surge</button>
+                    <button type="button" class="cta cta-outline" id="recalibrateDriftBtn">Hot-Reload Baseline</button>
+                </div>
+            </div>
+
+            <div class="drift-kpi-cards">
+                <article class="card drift-summary-card">
+                    <span class="eyebrow">KOLMOGOROV-SMIRNOV</span>
+                    <h3 class="drift-big-num" id="driftKsMax">0.000</h3>
+                    <p class="drift-sub">Max 2-sample KS D-statistic across monitored features (alert threshold &gt; <code>0.10</code>).</p>
+                    <div class="tag-row"><span class="tag-pill">Distribution Shape</span><span class="tag-pill" id="driftWindowCount">0 / 15 min samples</span></div>
+                </article>
+                <article class="card drift-summary-card">
+                    <span class="eyebrow">POPULATION STABILITY &amp; EMD</span>
+                    <h3 class="drift-big-num" id="driftPsiMax">0.000</h3>
+                    <p class="drift-sub">Max bucket PSI shift (alert threshold &gt; <code>0.20</code>); <strong id="driftDriftedCount">0</strong> of 10 features drifting.</p>
+                    <div class="tag-row"><span class="tag-pill">10-Bin PSI</span><span class="tag-pill">Wasserstein-1</span></div>
+                </article>
+                <article class="card drift-summary-card">
+                    <span class="eyebrow">CUSUM CHANGE-POINT</span>
+                    <h3 class="drift-big-num" id="driftCusumState">STABLE</h3>
+                    <p class="drift-sub">Detects gradual score drift (<code>k=0.5, h=5.0</code>) invisible to point-in-time checks.</p>
+                    <div class="tag-row"><span class="tag-pill" id="driftAlertsCount">0 CUSUM Triggers</span><span class="tag-pill">Auto-Retrain Hook</span></div>
+                </article>
+            </div>
+
+            <div class="card drift-workbench">
+                <div class="feature-selector-bar">
+                    <span class="eyebrow">INSPECT FEATURE DISTRIBUTION:</span>
+                    <div class="feature-pills" id="driftFeaturePills"></div>
+                </div>
+
+                <div class="drift-charts-grid">
+                    <div class="chart-panel">
+                        <div class="chart-header">
+                            <h4 class="chart-title" id="histChartTitle">Reference vs. Live Distribution: Amount ($)</h4>
+                            <div class="legend-inline">
+                                <span><i class="swatch swatch-navy"></i>Training Reference</span>
+                                <span><i class="swatch swatch-crimson"></i>Live Window</span>
+                            </div>
+                        </div>
+                        <canvas id="driftHistCanvas" width="560" height="250"></canvas>
+                    </div>
+                    <div class="chart-panel">
+                        <div class="chart-header">
+                            <h4 class="chart-title">CUSUM Sequential Score Drift Monitor</h4>
+                            <div class="legend-inline">
+                                <span><i class="swatch swatch-cobalt"></i>Ensemble Score</span>
+                                <span><i class="swatch swatch-crimson"></i>CUSUM S+</span>
+                            </div>
+                        </div>
+                        <canvas id="cusumCanvas" width="560" height="250"></canvas>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Monitored Feature</th>
+                                <th class="num">Ref Mean</th>
+                                <th class="num">Live Mean</th>
+                                <th class="num">KS Stat (thr 0.10)</th>
+                                <th class="num">KS p-value</th>
+                                <th class="num">PSI (thr 0.20)</th>
+                                <th class="num">Wasserstein</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driftTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Section 6: Think at Vigil AI (LBS 3-Column Editorial Grid) ────────── -->
+    <section class="section-stone section-tight-top" id="think-vigil">
+        <div class="container">
+            <div class="section-header-block">
+                <span class="eyebrow">THINK AT VIGIL AI &middot; SYSTEM ARCHITECTURE &amp; METHODOLOGY</span>
+                <h2 class="section-title">How the production pipeline works</h2>
+            </div>
+
+            <div class="think-grid">
+                <article class="card think-card" data-modal="pipeline">
+                    <div class="think-art think-art-navy">
+                        <svg viewBox="0 0 360 180" class="arch-svg" aria-hidden="true">
+                            <rect x="20" y="34" width="84" height="44" fill="#001440" stroke="#7f8eb0"/>
+                            <text x="62" y="54" fill="#fff" font-size="10" text-anchor="middle" font-family="Montserrat">Kafka LZ4</text>
+                            <text x="62" y="68" fill="#c5dbf0" font-size="8" text-anchor="middle" font-family="JetBrains Mono">200+ TPS</text>
+                            <line x1="104" y1="56" x2="136" y2="56" stroke="#c8103e" stroke-width="2"/>
+                            <rect x="136" y="34" width="90" height="44" fill="#001440" stroke="#7f8eb0"/>
+                            <text x="181" y="54" fill="#fff" font-size="10" text-anchor="middle" font-family="Montserrat">Flink Windows</text>
+                            <text x="181" y="68" fill="#c5dbf0" font-size="8" text-anchor="middle" font-family="JetBrains Mono">20 Features</text>
+                            <line x1="226" y1="56" x2="256" y2="56" stroke="#c8103e" stroke-width="2"/>
+                            <rect x="256" y="34" width="84" height="44" fill="#c8103e"/>
+                            <text x="298" y="54" fill="#fff" font-size="10" text-anchor="middle" font-family="Montserrat">Ensemble</text>
+                            <text x="298" y="68" fill="#fff" font-size="8" text-anchor="middle" font-family="JetBrains Mono">REST + gRPC</text>
+                            <rect x="78" y="108" width="204" height="38" fill="none" stroke="#383860" stroke-dasharray="4 3"/>
+                            <text x="180" y="131" fill="#c5dbf0" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Redis Feature Cache &middot; Prometheus &middot; Drift</text>
+                        </svg>
+                    </div>
+                    <div class="think-body">
+                        <span class="eyebrow">LAYER 1–2 &middot; STREAM PROCESSING</span>
+                        <h3 class="think-title">Kafka to Flink: Sub-10ms Stateful Feature Engineering</h3>
+                        <p class="think-excerpt">
+                            Sliding 10- and 30-transaction user windows, 1h/24h velocity ratios, Haversine geographic distances, and device fingerprint tracking.
+                        </p>
+                        <div class="think-footer">
+                            <div class="tag-row">
+                                <span class="tag-pill">Kafka</span>
+                                <span class="tag-pill">Flink</span>
+                                <span class="tag-pill">Redis</span>
+                            </div>
+                            <span class="think-cta">Inspect Spec &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card think-card" data-modal="ensemble">
+                    <div class="think-art think-art-ice">
+                        <svg viewBox="0 0 360 180" class="arch-svg" aria-hidden="true">
+                            <rect x="24" y="32" width="96" height="114" fill="#ffffff" stroke="#001e62"/>
+                            <text x="72" y="64" fill="#001e62" font-size="22" text-anchor="middle" font-family="Newsreader">40%</text>
+                            <text x="72" y="88" fill="#001e62" font-size="10" font-weight="700" text-anchor="middle" font-family="Montserrat">ISOLATION</text>
+                            <text x="72" y="102" fill="#6e6259" font-size="9" text-anchor="middle" font-family="Montserrat">Unsupervised</text>
+                            <rect x="132" y="32" width="96" height="114" fill="#ffffff" stroke="#0072ce"/>
+                            <text x="180" y="64" fill="#0072ce" font-size="22" text-anchor="middle" font-family="Newsreader">20%</text>
+                            <text x="180" y="88" fill="#001e62" font-size="10" font-weight="700" text-anchor="middle" font-family="Montserrat">PCA RECON</text>
+                            <text x="180" y="102" fill="#6e6259" font-size="9" text-anchor="middle" font-family="Montserrat">8 Components</text>
+                            <rect x="240" y="32" width="96" height="114" fill="#001e62"/>
+                            <text x="288" y="64" fill="#dc582a" font-size="22" text-anchor="middle" font-family="Newsreader">40%</text>
+                            <text x="288" y="88" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle" font-family="Montserrat">GBDT / XGB</text>
+                            <text x="288" y="102" fill="#c5dbf0" font-size="9" text-anchor="middle" font-family="Montserrat">Supervised</text>
+                        </svg>
+                    </div>
+                    <div class="think-body">
+                        <span class="eyebrow">LAYER 3 &middot; ENSEMBLE INFERENCE</span>
+                        <h3 class="think-title">Why Three Diverse Models Outperform Single Classifiers</h3>
+                        <p class="think-excerpt">
+                            Supervised GBDT catches known fraud signatures while Isolation Forest and PCA reconstruction error flag zero-day anomalies.
+                        </p>
+                        <div class="think-footer">
+                            <div class="tag-row">
+                                <span class="tag-pill">Isolation Forest</span>
+                                <span class="tag-pill">PCA</span>
+                                <span class="tag-pill">GBDT</span>
+                            </div>
+                            <span class="think-cta">Inspect Weights &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card think-card" data-modal="hybrid">
+                    <div class="think-art think-art-deep">
+                        <svg viewBox="0 0 360 180" class="arch-svg" aria-hidden="true">
+                            <rect x="28" y="40" width="136" height="98" fill="#001e62" stroke="#ebe8e5"/>
+                            <text x="96" y="72" fill="#ebe8e5" font-size="11" font-weight="700" text-anchor="middle" font-family="Montserrat">GITHUB PAGES</text>
+                            <text x="96" y="92" fill="#c5dbf0" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Pure-JS Trees</text>
+                            <text x="96" y="110" fill="#dc582a" font-size="9" text-anchor="middle" font-family="JetBrains Mono">0ms Server Req</text>
+                            <line x1="164" y1="89" x2="196" y2="89" stroke="#c8103e" stroke-width="2.5"/>
+                            <rect x="196" y="40" width="136" height="98" fill="#001440" stroke="#7f8eb0"/>
+                            <text x="264" y="72" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" font-family="Montserrat">FASTAPI + GRPC</text>
+                            <text x="264" y="92" fill="#c5dbf0" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Docker / K8s HPA</text>
+                            <text x="264" y="110" fill="#00685e" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Hot Reload RLock</text>
+                        </svg>
+                    </div>
+                    <div class="think-body">
+                        <span class="eyebrow">LAYER 4 &middot; HYBRID DEPLOYMENT</span>
+                        <h3 class="think-title">Zero-Backend GitHub Pages + Optional Live FastAPI Bridge</h3>
+                        <p class="think-excerpt">
+                            Runs exact exported scikit-learn weights natively on GitHub Pages, or connects seamlessly to your local Docker FastAPI server on port 8000.
+                        </p>
+                        <div class="think-footer">
+                            <div class="tag-row">
+                                <span class="tag-pill">GitHub Pages</span>
+                                <span class="tag-pill">FastAPI</span>
+                                <span class="tag-pill">Docker</span>
+                            </div>
+                            <span class="think-cta">Connect Backend &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── LBS Deep Navy Footer (#001440) ────────────────────────────────────── -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="footer-col-title">Observatory Modules</h4>
+                    <ul class="footer-links">
+                        <li><a href="#command-desk">Live Telemetry Stream</a></li>
+                        <li><a href="#command-desk">Counterfactual Recourse</a></li>
+                        <li><a href="#capital-impact">Threshold Economics</a></li>
+                        <li><a href="#batch-auditor">Private CSV / JSON Audit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">MLOps Pipeline</h4>
+                    <ul class="footer-links">
+                        <li><a href="#drift-observatory">KS &amp; PSI Diagnostics</a></li>
+                        <li><a href="#drift-observatory">CUSUM Score Monitor</a></li>
+                        <li><a href="#think-vigil">Flink 20-Feature Store</a></li>
+                        <li><a href="#think-vigil">Kubernetes HPA &amp; Grafana</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Documentation</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Sakura-hack01/Vigil-AI" target="_blank" rel="noopener">Repository &amp; README</a></li>
+                        <li><a href="https://github.com/Sakura-hack01/Vigil-AI/blob/main/server.py" target="_blank" rel="noopener">FastAPI &amp; gRPC Server</a></li>
+                        <li><a href="https://github.com/Sakura-hack01/Vigil-AI/blob/main/drift_detector.py" target="_blank" rel="noopener">Drift Detector Source</a></li>
+                        <li><a href="https://github.com/Sakura-hack01/Vigil-AI/blob/main/docker-compose.yml" target="_blank" rel="noopener">Docker Compose Stack</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-col-title">Hybrid Backend Bridge</h4>
+                    <p class="footer-note">Running Docker Compose or <code>server.py</code> locally? Bridge this static GitHub Pages interface directly to your REST endpoint.</p>
+                    <button type="button" class="cta cta-outline-light cta-sm" id="footerBackendBtn">Configure Backend URL</button>
+                </div>
+            </div>
+
+            <div class="footer-social-row">
+                <span class="footer-social-label">Vigil AI Resources</span>
+                <div class="social-badges">
+                    <a href="https://github.com/Sakura-hack01/Vigil-AI" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub Repository" title="GitHub Repository">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    </a>
+                    <button type="button" class="social-circle" id="footerExportBtn" aria-label="Export Session JSON" title="Export Live Session JSON">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <span>Real-Time Fraud Detection</span>
+                    <span>Isolation Forest &middot; PCA &middot; GBDT</span>
+                    <span>Client-Side Privacy Preserving</span>
+                </div>
+                <p class="footer-copy">Vigil AI · Open-Source Anomaly Intelligence &middot; Sakura-hack01/Vigil-AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── Technical Modal / Hybrid Backend Bridge Dialog ────────────────────── -->
+    <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow-light" id="modalEyebrow">SYSTEM BRIEFING</span>
+                    <h3 class="serif-light" id="modalTitle">Vigil AI</h3>
+                </div>
+                <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
